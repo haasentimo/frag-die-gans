@@ -1,5 +1,5 @@
 import { RAEDER, GESCHENK_RAD, SPRUECHE, GRUSS } from './inhalt.js';
-import { MIN_FELDER, MAX_FELDER, feldBei, zielRotation, bereinige, umbrechen } from './rad.js';
+import { MIN_FELDER, MAX_FELDER, feldBei, grenzeBei, zielRotation, bereinige, umbrechen } from './rad.js';
 
 const $ = (s) => document.querySelector(s);
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -88,25 +88,32 @@ const svg = (name, attribute, ...kinder) => {
   e.append(...kinder);
   return e;
 };
-function zeichne(felder) {
-  const n = felder.length, a = 360 / n;
-  const punkt = (grad, r) => [r * Math.sin(grad * Math.PI / 180), -r * Math.cos(grad * Math.PI / 180)].map((z) => z.toFixed(3)).join(' ');
+// gag = { i, p }: Feld i ist das eingeschmuggelte, p von 0 (unsichtbar) bis 1 (volle Breite)
+function zeichne(felder, gag = null) {
+  const n = felder.length, a = 360 / (gag ? n - 1 + gag.p : n);
+  const punkt = (grad, r) => [r * Math.sin(grad * Math.PI / 180), -r * Math.cos(grad * Math.PI / 180)].map((z) => z.toFixed(3));
   const bild = svg('svg', { viewBox: '-104 -104 208 208', role: 'img', 'aria-label': 'Glücksrad mit: ' + felder.join(', ') });
+  const naegel = [];
+  const echte = gag ? n - 1 : n;
+  let von = 0;
   felder.forEach((text, i) => {
+    const istGag = gag?.i === i, breite = istGag ? a * gag.p : a, mitte = von + breite / 2;
+    const f = gag && i > gag.i ? i - 1 : i; // Farben bleiben gleich, wenn der Gag dazukommt
     // Die letzte Farbe darf nicht gleich der ersten sein, sie liegen nebeneinander
-    const farbe = text === 'Mir egal' ? '#fff' : FARBEN[i === n - 1 && i % FARBEN.length === 0 ? 3 : i % FARBEN.length];
-    bild.append(svg('path', { d: `M0 0L${punkt(i * a, 100)}A100 100 0 ${a > 180 ? 1 : 0} 1 ${punkt((i + 1) * a, 100)}Z`, fill: farbe, stroke: '#33214f', 'stroke-width': 1.5 }));
+    const farbe = istGag ? '#fff' : FARBEN[f === echte - 1 && f % FARBEN.length === 0 ? 3 : f % FARBEN.length];
+    bild.append(svg('path', { d: `M0 0L${punkt(von, 100).join(' ')}A100 100 0 ${breite > 180 ? 1 : 0} 1 ${punkt(von + breite, 100).join(' ')}Z`, fill: farbe, stroke: '#33214f', 'stroke-width': 1.5 }));
     const zeilen = umbrechen(text, 14, n <= 6 ? 3 : n <= 10 ? 2 : 1);
     const laengste = Math.max(...zeilen.map((z) => z.length));
-    const groesse = Math.min(n <= 6 ? 10 : n <= 10 ? 9 : n <= 14 ? 8 : 6.5, 54 / (laengste * 0.56));
-    const t = svg('text', { transform: `rotate(${(i + 0.5) * a - 90})`, 'text-anchor': 'end', 'font-size': groesse.toFixed(2) });
+    const groesse = Math.min(n <= 6 ? 10 : n <= 10 ? 9 : n <= 14 ? 8 : 6.5, 54 / (laengste * 0.56)) * (istGag ? gag.p : 1);
+    const t = svg('text', { transform: `rotate(${mitte - 90})`, 'text-anchor': 'end', 'font-size': groesse.toFixed(2) });
     zeilen.forEach((z, k) => t.append(svg('tspan', { x: 86, y: ((k - (zeilen.length - 1) / 2) * 1.1 + 0.35) * groesse }, z)));
     bild.append(t);
+    naegel.push(von, mitte);
+    von += breite;
   });
   bild.append(svg('circle', { r: 100, fill: 'none', stroke: '#33214f', 'stroke-width': 7 }));
-  const naegel = Math.max(n, 12);
-  for (let i = 0; i < naegel; i++) {
-    const [cx, cy] = punkt(i * 360 / naegel, 100).split(' ');
+  for (const grad of naegel) {
+    const [cx, cy] = punkt(grad, 100);
     bild.append(svg('circle', { cx, cy, r: 2, fill: '#ffd93b' }));
   }
   $('#rad').replaceChildren(bild);
@@ -114,9 +121,41 @@ function zeichne(felder) {
 }
 const drehe = (r) => { rotation = r; $('#rad').style.transform = `rotate(${r % 360}deg)`; };
 
+/* ---------- Der Mir-egal-Gag ---------- */
+// Feld i wächst (0 → 1) oder schrumpft (1 → 0). Seine Mitte bleibt dabei an derselben Stelle.
+function schiebe(felder, i, von, bis, dauer) {
+  const mitte = (p) => (i + p / 2) * 360 / (felder.length - 1 + p);
+  const fest = mitte(von) + rotation, start = performance.now();
+  return new Promise((fertig) => {
+    requestAnimationFrame(function bild(jetzt) {
+      const t = ruhig ? 1 : Math.min(Math.max((jetzt - start) / dauer, 0), 1);
+      const p = von + (bis - von) * t;
+      rotation = fest - mitte(p);
+      zeichne(felder, { i, p });
+      t < 1 ? requestAnimationFrame(bild) : fertig();
+    });
+  });
+}
+// Eine Gans trägt das Feld von rechts herein, schiebt es ins Rad und watschelt wieder raus.
+async function bringeFeld(felder, i) {
+  const bote = $('#bote'), schild = bote.querySelector('span'), img = bote.querySelector('img');
+  const lauf = (von, bis, dauer) => bote.animate([{ transform: `translateX(${von}%)` }, { transform: `translateX(${bis}%)` }], { duration: dauer, fill: 'forwards' }).finished;
+  if (ruhig) return schiebe(felder, i, 0, 1, 0);
+  bote.hidden = false;
+  img.style.transform = '';
+  await lauf(190, 0, 2400);
+  schild.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-45%) scale(.7)', opacity: 0 }], { duration: 500, fill: 'forwards' });
+  klack();
+  await schiebe(felder, i, 0, 1, 900);
+  img.style.transform = 'scaleX(-1)';
+  await lauf(0, 190, 1300);
+  schild.getAnimations().forEach((x) => x.cancel());
+  bote.hidden = true;
+}
+
 /* ---------- Drehen ---------- */
 function drehAnimation(ziel, n, dauer) {
-  const von = rotation, start = performance.now(), naegel = Math.max(n, 12);
+  const von = rotation, start = performance.now(), naegel = 2 * n;
   let letzter = feldBei(von, naegel);
   return new Promise((fertig) => {
     requestAnimationFrame(function bild(jetzt) {
@@ -151,19 +190,19 @@ async function drehen() {
   const felder = rad().felder, spruch = SPRUECHE[wuerfel(SPRUECHE.length)];
 
   // Der seltene Gag: Die Gans schmuggelt „Mir egal“ aufs Rad, es gewinnt, dann wird neu gedreht.
-  if (aktiv !== 'geschenk' && !letzterWarGag && Math.random() < 0.1) {
+  if (aktiv !== 'geschenk' && !letzterWarGag && (Math.random() < 0.1 || location.search === '?gag')) { // ?gag zum Ausprobieren
     letzterWarGag = true;
-    const i = wuerfel(felder.length + 1), mitGag = felder.toSpliced(i, 0, 'Mir egal');
+    const i = grenzeBei(rotation, felder.length, 90), mitGag = felder.toSpliced(i, 0, 'Mir egal');
     sage('Moment, da fehlt noch was …');
-    zeichne(mitGag);
-    await warte(1300);
+    await bringeFeld(mitGag, i);
     await dreheAuf(mitGag, i);
     honk();
     sage('„' + spruch + '“', true);
     await warte(2200);
     sage('Nee, so läuft das hier nicht. Nochmal!');
+    await schiebe(mitGag, i, 1, 0, 700);
     zeichne(felder);
-    await warte(1300);
+    await warte(700);
   } else {
     letzterWarGag = false;
     sage('„' + spruch + '“');

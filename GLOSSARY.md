@@ -18,4 +18,4 @@ _Vermeiden_: Option, Segment
 
 **Spruch**: Eine typische Ausrede wie „Mir egal“. Die Gans sagt sie, sie ist nie ein Ergebnis.
 
-**Mir-egal-Gag**: Selten taucht ein zusätzliches Feld „Mir egal“ auf, gewinnt, verschwindet, und es wird sofort neu gedreht. Nie auf dem Geschenk-Rad, nie zweimal hintereinander.
+**Mir-egal-Gag**: Selten schiebt eine Gans ein zusätzliches Feld „Mir egal“ ins Rad, es gewinnt, verschwindet, und es wird sofort neu gedreht. Nie auf dem Geschenk-Rad, nie zweimal hintereinander.

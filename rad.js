@@ -6,6 +6,9 @@ const mod = (a, b) => ((a % b) + b) % b;
 
 export const feldBei = (rotation, n) => Math.floor(mod(-rotation, 360) / (360 / n)) % n;
 
+// Nummer der Feldgrenze, die dem Bildschirmwinkel am nächsten liegt (Grenze i liegt vor Feld i).
+export const grenzeBei = (rotation, n, winkel) => Math.round(mod(winkel - rotation, 360) / (360 / n)) % n;
+
 // Zielrotation, bei der Feld i unter dem Zeiger liegt, nie direkt auf einer Kante.
 export function zielRotation(von, i, n, zufall = Math.random()) {
   const position = (i + 0.15 + 0.7 * zufall) * (360 / n);
