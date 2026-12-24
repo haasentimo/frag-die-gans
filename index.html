@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Frag die Gans</title>
+<meta name="theme-color" content="#9fdcff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frag die Gans">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<template id="gans">
+<svg viewBox="0 -14 206 236" aria-hidden="true">
+  <g class="beine" fill="none" stroke="#ff8a1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 184v28M66 214h26M112 184v28M98 214h26"/>
+  </g>
+  <g class="rumpf">
+    <path class="umriss" d="M14 112c18 14 38 8 58 2 34-10 82-4 82 34 0 34-34 46-66 44-40-2-70-34-74-80Z"/>
+    <path class="umriss kopf" d="M108 152c-6-32 10-54 8-82-2-28 18-42 36-40 20 2 28 20 22 34-6 16-22 18-24 30-2 20 10 38 2 62Z"/>
+    <path class="weiss" d="M14 112c18 14 38 8 58 2 34-10 82-4 82 34 0 34-34 46-66 44-40-2-70-34-74-80Z"/>
+    <g class="kopf">
+      <path class="weiss" d="M108 152c-6-32 10-54 8-82-2-28 18-42 36-40 20 2 28 20 22 34-6 16-22 18-24 30-2 20 10 38 2 62Z"/>
+      <path class="schnabel unten" d="M169 58c8 5 15 5 22 5-3 9-14 11-24 4Z"/>
+      <path class="schnabel" d="M173 43c14-1 27 7 27 14-10 6-22 6-32 3Z"/>
+      <ellipse cx="146" cy="64" rx="8" ry="5" fill="#ffb3cf"/>
+      <g class="auge"><circle cx="156" cy="49" r="6" fill="#33214f"/><circle cx="158" cy="47" r="2" fill="#fff"/></g>
+      <g class="hut">
+        <path d="M130 32 142-8l25 34Z" fill="#ff5fa2" stroke="#33214f" stroke-width="4" stroke-linejoin="round"/>
+        <path d="m136 14 17-5M133 25l27-8" stroke="#ffd93b" stroke-width="5"/>
+        <circle cx="142" cy="-6" r="7" fill="#ffd93b" stroke="#33214f" stroke-width="3"/>
+      </g>
+    </g>
+    <g class="schleife" fill="#ff5fa2" stroke="#33214f" stroke-width="4" stroke-linejoin="round">
+      <path d="M132 108c-10-14-24-14-24 0s14 14 24 0c10-14 24-14 24 0s-14 14-24 0Z"/><circle cx="132" cy="108" r="6"/>
+    </g>
+    <path class="umriss weiss fluegel" d="M40 136c20-14 58-12 70 8-10 30-52 32-70-8Z"/>
+  </g>
+</svg>
+</template>
+
+<div id="app" hidden>
+  <header>
+    <h1>Frag die Gans</h1>
+    <button id="ton" class="rund" aria-label="Ton" aria-pressed="true"></button>
+  </header>
+  <nav id="raeder" aria-label="Räder"></nav>
+
+  <main>
+    <section id="spiel">
+      <div id="buehne">
+        <div id="rad"></div>
+        <svg id="zeiger" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 47 5 17a16 16 0 1 1 30 0Z" fill="#ff8a1f" stroke="#33214f" stroke-width="4" stroke-linejoin="round"/><circle cx="20" cy="14" r="5" fill="#fff"/></svg>
+        <button id="drehen">Drehen</button>
+      </div>
+      <button id="bearbeiten" class="klein">Rad bearbeiten</button>
+    </section>
+
+    <section id="gutschein" hidden>
+      <p>Gutschein</p>
+      <h2></h2>
+      <small></small>
+    </section>
+
+    <div id="szene">
+      <div class="gans" id="gastgeberin"></div>
+      <div id="rechts">
+        <div id="blase" aria-live="polite"></div>
+        <div id="aktionen" hidden>
+          <button id="nehmen" class="haupt">Das nehm ich!</button>
+          <button id="auswahl" class="klein">Selbst aussuchen</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="wiese" aria-hidden="true"><img src="gans-watschelt.webp" alt=""></div>
+
+<section id="installieren" hidden>
+  <div class="gans"></div>
+  <h1>Erst die Gans einziehen lassen</h1>
+  <ol>
+    <li>Öffne diese Seite in Safari und tippe auf <b>Teilen</b> (das Quadrat mit Pfeil, eventuell erst auf <b>•••</b>).</li>
+    <li>Wähle <b>Zum Home-Bildschirm</b> und dann <b>Hinzufügen</b>.</li>
+    <li>Öffne <b>Frag die Gans</b> über das neue Icon.</li>
+  </ol>
+  <button id="trotzdem" class="klein">Trotzdem hier öffnen</button>
+</section>
+
+<dialog id="gruss">
+  <div class="gans party froh"></div>
+  <h2></h2>
+  <p></p>
+  <button class="haupt">Zum Geschenk-Rad</button>
+</dialog>
+
+<dialog id="editor">
+  <form method="dialog">
+    <label>Name des Rads<input id="radname" maxlength="30" autocomplete="off" required></label>
+    <p class="titel">Felder</p>
+    <div id="felder"></div>
+    <button type="button" id="neuesFeld" class="klein">Feld hinzufügen</button>
+    <p id="fehler" role="alert"></p>
+    <button id="speichern" class="haupt">Speichern</button>
+    <div class="reihe">
+      <button type="button" id="abbrechen" class="klein">Abbrechen</button>
+      <button type="button" id="loeschen" class="klein">Rad löschen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="wahl">
+  <h2>Such dir was aus</h2>
+  <div class="liste"></div>
+  <button class="klein zu">Doch lieber drehen</button>
+</dialog>
+
+<dialog id="frage">
+  <h2></h2>
+  <p></p>
+  <form method="dialog"><button value="ja" class="haupt"></button><button value="nein" class="klein">Abbrechen</button></form>
+</dialog>
+
+</body>
+</html>
