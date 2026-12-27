@@ -2,9 +2,9 @@
 // Änderungen an RAEDER wirken nur, solange auf dem Gerät noch kein Rad bearbeitet wurde.
 
 export const RAEDER = [
-  // PLATZHALTER: hier eure echten Favoriten eintragen (2 bis 20 Felder)
-  { name: 'Was essen wir heute?', felder: ['Pizza', 'Pasta', 'Sushi', 'Döner', 'Burger', 'Curry', 'Salat', 'Reste-Gourmet'] },
-  { name: 'Was machen wir jetzt?', felder: ['Spazieren gehen', 'Film schauen', 'Spieleabend', 'Zusammen kochen', 'Kaffee trinken', 'Nickerchen'] },
+  // 2 bis 20 Felder pro Rad
+  { name: 'Was essen wir heute?', felder: ['Orzo mit Tomate und Feta', 'Pilzrisotto', 'Nudeln mit Soße aus dem Mixer', 'Gemüsecurry', 'Flammkuchen', 'Jamie-Nudeln'] },
+  { name: 'Was machen wir jetzt?', felder: ['Ein Spiel spielen', 'Switch spielen', 'Game of Thrones schauen', 'Was anderes schauen', 'Ins Kino gehen', 'Saunieren gehen'] },
 ];
 
 // Ohne eigenes Bild einfach 'bilder/geschenk.svg' nehmen.

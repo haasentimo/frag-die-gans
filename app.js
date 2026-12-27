@@ -102,9 +102,9 @@ function zeichne(felder, gag = null) {
     // Die letzte Farbe darf nicht gleich der ersten sein, sie liegen nebeneinander
     const farbe = istGag ? '#fff' : FARBEN[f === echte - 1 && f % FARBEN.length === 0 ? 3 : f % FARBEN.length];
     bild.append(svg('path', { d: `M0 0L${punkt(von, 100).join(' ')}A100 100 0 ${breite > 180 ? 1 : 0} 1 ${punkt(von + breite, 100).join(' ')}Z`, fill: farbe, stroke: '#33214f', 'stroke-width': 1.5 }));
-    const zeilen = umbrechen(text, 14, n <= 6 ? 3 : n <= 10 ? 2 : 1);
+    const zeilen = umbrechen(text, 12, n <= 6 ? 3 : n <= 10 ? 2 : 1);
     const laengste = Math.max(...zeilen.map((z) => z.length));
-    const groesse = Math.min(n <= 6 ? 10 : n <= 10 ? 9 : n <= 14 ? 8 : 6.5, 54 / (laengste * 0.56)) * (istGag ? gag.p : 1);
+    const groesse = Math.min(n <= 6 ? 10 : n <= 10 ? 9 : n <= 14 ? 8 : 6.5, 50 / (laengste * 0.56)) * (istGag ? gag.p : 1);
     const t = svg('text', { transform: `rotate(${mitte - 90})`, 'text-anchor': 'end', 'font-size': groesse.toFixed(2) });
     zeilen.forEach((z, k) => t.append(svg('tspan', { x: 86, y: ((k - (zeilen.length - 1) / 2) * 1.1 + 0.35) * groesse }, z)));
     bild.append(t);
