@@ -7,10 +7,15 @@ export const RAEDER = [
   { name: 'Was machen wir jetzt?', felder: ['Spazieren gehen', 'Film schauen', 'Spieleabend', 'Zusammen kochen', 'Kaffee trinken', 'Nickerchen'] },
 ];
 
-export const GESCHENK_RAD = {
-  name: 'Dein Geschenk',
-  felder: ['Deichbrand Festival Karten', 'Tag in der Therme', 'All-you-can-eat Maultaschen in Stuttgart', 'Wanderstöcke'],
-};
+// Ohne eigenes Bild einfach 'bilder/geschenk.svg' nehmen.
+export const GESCHENKE = [
+  { text: 'Deichbrand Festival Karten', bild: 'bilder/festival.svg', zeile: 'Sonnenbrille auf und ab vor die Bühne.' },
+  { text: 'Tag in der Therme', bild: 'bilder/therme.svg', zeile: 'Einmal treiben lassen wie eine Gans.' },
+  { text: 'All-you-can-eat Maultaschen in Stuttgart', bild: 'bilder/maultaschen.svg', zeile: 'Bis wirklich keine mehr reinpasst.' },
+  { text: 'Wanderstöcke', bild: 'bilder/wandern.svg', zeile: 'Und dann los, im Gänsemarsch.' },
+];
+
+export const GESCHENK_RAD = { name: 'Dein Geschenk', felder: GESCHENKE.map((g) => g.text) };
 
 export const SPRUECHE = ['Mir egal.', 'Ist mir egal.', 'Das, was du lieber willst.', 'Für mich ist beides ok.'];
 

@@ -1,7 +1,8 @@
 // node test.mjs
 import assert from 'node:assert';
 import { feldBei, grenzeBei, zielRotation, bereinige, umbrechen } from './rad.js';
-import { RAEDER, GESCHENK_RAD } from './inhalt.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { RAEDER, GESCHENKE, GESCHENK_RAD } from './inhalt.js';
 
 for (let n = 2; n <= 21; n++)
   for (let i = 0; i < n; i++)
@@ -19,4 +20,5 @@ assert.equal(bereinige(Array(30).fill('x')).length, 20);
 assert.deepEqual(umbrechen('Tag in der Therme', 14, 3), ['Tag in der', 'Therme']);
 assert.deepEqual(umbrechen('eins zwei drei', 5, 2), ['eins', 'zwei…']);
 for (const r of [...RAEDER, GESCHENK_RAD]) assert(r.felder.length >= 2 && r.felder.length <= 20, r.name);
+for (const g of GESCHENKE) assert(existsSync(g.bild) && readFileSync('sw.js', 'utf8').includes(g.bild), g.bild);
 console.log('ok');

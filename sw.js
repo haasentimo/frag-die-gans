@@ -1,6 +1,6 @@
 // Erst Netz, dann Cache: Änderungen kommen sofort an, offline läuft die App trotzdem.
 const CACHE = 'frag-die-gans-v1';
-const DATEIEN = ['./', 'style.css', 'app.js', 'rad.js', 'inhalt.js', 'manifest.json', 'gans-watschelt.webp', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const DATEIEN = ['./', 'style.css', 'app.js', 'rad.js', 'inhalt.js', 'manifest.json', 'gans-watschelt.webp', 'bilder/festival.svg', 'bilder/therme.svg', 'bilder/maultaschen.svg', 'bilder/wandern.svg', 'bilder/geschenk.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

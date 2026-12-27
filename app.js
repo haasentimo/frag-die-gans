@@ -1,4 +1,4 @@
-import { RAEDER, GESCHENK_RAD, SPRUECHE, GRUSS } from './inhalt.js';
+import { RAEDER, GESCHENKE, GESCHENK_RAD, SPRUECHE, GRUSS } from './inhalt.js';
 import { MIN_FELDER, MAX_FELDER, feldBei, grenzeBei, zielRotation, bereinige, umbrechen } from './rad.js';
 
 const $ = (s) => document.querySelector(s);
@@ -248,7 +248,10 @@ function zeige() {
   $('#aktionen').hidden = !geschenk || !!eingeloest;
   $('#nehmen').hidden = true;
   if (eingeloest) {
+    const g = GESCHENKE.find((x) => x.text === stand.geschenk.text);
+    $('#gutschein img').src = g?.bild ?? 'bilder/geschenk.svg';
     $('#gutschein h2').textContent = stand.geschenk.text;
+    $('#gutschein .zeile').textContent = g?.zeile ?? '';
     $('#gutschein small').textContent = 'Ausgesucht am ' + new Date(stand.geschenk.datum).toLocaleDateString('de-DE', { dateStyle: 'long' });
     sage('Gute Wahl! Das hätte ich auch genommen.');
   } else {
@@ -286,9 +289,10 @@ async function nimm(text) {
 }
 $('#nehmen').onclick = () => ergebnis && nimm(ergebnis);
 $('#auswahl').onclick = () => {
-  $('#wahl .liste').replaceChildren(...GESCHENK_RAD.felder.map((f) => {
-    const b = document.createElement('button');
-    b.textContent = f; b.onclick = () => nimm(f);
+  $('#wahl .liste').replaceChildren(...GESCHENKE.map((g) => {
+    const b = document.createElement('button'), bild = document.createElement('img');
+    bild.src = g.bild; bild.alt = '';
+    b.append(bild, g.text); b.onclick = () => nimm(g.text);
     return b;
   }));
   $('#wahl').showModal();
