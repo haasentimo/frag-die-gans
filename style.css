@@ -64,7 +64,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: space-be
 .karte .text { padding: 16px 20px 18px; border-top: 3px dashed var(--tinte); background: #fff; }
 .karte .text > :first-child { font-weight: 800; color: #c21866; }
 .karte h2 { font-size: 1.6rem; margin: 4px 0 8px; overflow-wrap: anywhere; }
-.karte .zeile { line-height: 1.3; text-wrap: balance; }
 .karte small { display: block; margin-top: 10px; font-size: .9rem; opacity: .8; }
 
 #wiese { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }

@@ -9,10 +9,10 @@ export const RAEDER = [
 
 // Ohne eigenes Bild einfach 'bilder/geschenk.svg' nehmen.
 export const GESCHENKE = [
-  { text: 'Deichbrand Festival Karten', bild: 'bilder/festival.svg', zeile: 'Sonnenbrille auf und ab vor die Bühne.' },
-  { text: 'Tag in der Therme', bild: 'bilder/therme.svg', zeile: 'Einmal treiben lassen wie eine Gans.' },
-  { text: 'All-you-can-eat Maultaschen in Stuttgart', bild: 'bilder/maultaschen.svg', zeile: 'Bis wirklich keine mehr reinpasst.' },
-  { text: 'Wanderstöcke', bild: 'bilder/wandern.svg', zeile: 'Und dann los, im Gänsemarsch.' },
+  { text: 'Deichbrand Festival Karten', bild: 'bilder/festival.svg' },
+  { text: 'Tag in der Therme', bild: 'bilder/therme.svg' },
+  { text: 'All-you-can-eat Maultaschen in Stuttgart', bild: 'bilder/maultaschen.svg' },
+  { text: 'Wanderstöcke', bild: 'bilder/wandern.svg' },
 ];
 
 export const GESCHENK_RAD = { name: 'Dein Geschenk', felder: GESCHENKE.map((g) => g.text) };
