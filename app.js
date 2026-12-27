@@ -249,7 +249,7 @@ function zeige() {
   $('#nehmen').hidden = true;
   if (eingeloest) {
     const g = GESCHENKE.find((x) => x.text === stand.geschenk.text);
-    $('#gutschein img').src = g?.bild ?? 'bilder/geschenk.svg';
+    $('#gutschein image').setAttribute('href', g?.bild ?? 'bilder/geschenk.svg');
     $('#gutschein h2').textContent = stand.geschenk.text;
     $('#gutschein small').textContent = 'Ausgesucht am ' + new Date(stand.geschenk.datum).toLocaleDateString('de-DE', { dateStyle: 'long' });
     sage('Gute Wahl! Das hätte ich auch genommen.');

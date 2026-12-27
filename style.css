@@ -54,17 +54,14 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: space-be
 #aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #aktionen button { flex: 1 1 auto; }
 
-/* Die Schatten zeichnen den Rand, damit er auch um die ausgestanzten Kerben läuft */
-#gutschein { margin: 14px auto 0; width: min(80vw, 340px); rotate: -2deg; animation: auftauchen .6s cubic-bezier(.2, 1.5, .4, 1);
-  filter: drop-shadow(3px 0 var(--tinte)) drop-shadow(-3px 0 var(--tinte)) drop-shadow(0 3px var(--tinte)) drop-shadow(0 -3px var(--tinte)); }
+#gutschein { margin: 14px auto 0; width: min(80vw, 340px); rotate: -2deg; animation: auftauchen .6s cubic-bezier(.2, 1.5, .4, 1); }
 @keyframes auftauchen { from { transform: scale(.4) rotate(-14deg); opacity: 0 } }
-.karte { --kante: min(53.33vw, 226.67px); border-radius: 22px; overflow: hidden; background: #fff; text-align: center;
-  mask: radial-gradient(circle 13px at 0 var(--kante), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% var(--kante), #0000 98%, #000) right / 51% 100% no-repeat; }
-.karte img { display: block; width: 100%; height: var(--kante); object-fit: cover; }
-.karte .text { padding: 16px 20px 18px; border-top: 3px dashed var(--tinte); background: #fff; }
-.karte .text > :first-child { font-weight: 800; color: #c21866; }
-.karte h2 { font-size: 1.6rem; margin: 4px 0 8px; overflow-wrap: anywhere; }
-.karte small { display: block; margin-top: 10px; font-size: .9rem; opacity: .8; }
+.karte { position: relative; text-align: center; container-type: inline-size; }
+.karte svg { display: block; width: 100%; }
+.karte .text { position: absolute; inset: 56% 0 1%; padding: 0 18px; display: flex; flex-direction: column; justify-content: center; }
+.karte .text > :first-child { font-size: 5.2cqw; font-weight: 800; color: #c21866; }
+.karte h2 { font-size: 8.2cqw; margin: 1.2cqw 0 0; overflow-wrap: anywhere; }
+.karte small { margin-top: 3.4cqw; font-size: 4.6cqw; opacity: .8; }
 
 #wiese { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 #wiese::before { content: ""; position: absolute; inset: auto -10% 0; height: 185px; background: var(--wiese); border-radius: 50% 50% 0 0 / 40px 40px 0 0; }
