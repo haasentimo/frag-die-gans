@@ -32,6 +32,7 @@ let audio;
 function tonAn() { // iOS erlaubt Ton erst nach einem Tippen
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx || stand.stumm) return;
+  if (navigator.audioSession) navigator.audioSession.type = 'playback'; // sonst bleibt iOS im Lautlos-Modus stumm
   audio ??= new Ctx();
   if (audio.state !== 'running') audio.resume();
 }
@@ -48,6 +49,8 @@ function klang(typ, von, bis, dauer, laut, ab = 0, filter = 0) {
   o.connect(ziel); g.connect(audio.destination);
   o.start(t); o.stop(t + dauer);
 }
+// Nach dem Wechsel in eine andere App bleibt der Ton auf iOS gern hängen: verwerfen, beim nächsten Tippen neu anlegen.
+document.addEventListener('visibilitychange', () => { if (document.hidden) { audio?.close(); audio = undefined; } });
 const klack = () => klang('square', 900, 300, 0.03, 0.08);
 const honk = () => { for (const ab of [0, 0.24]) { klang('sawtooth', 400, 290, 0.2, 0.7, ab, 950); klang('sawtooth', 408, 296, 0.2, 0.4, ab, 1800); } };
 

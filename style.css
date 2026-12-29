@@ -19,6 +19,8 @@ h1, h2 { font-weight: 900; line-height: 1.1; text-wrap: balance; }
 
 #app { overflow-x: clip; flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 480px; margin: auto; position: relative; z-index: 1;
   padding: calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 12px); }
+/* iOS 26 zeichnet in installierten Apps den Bereich knapp unter der Statusleiste unscharf */
+@media (display-mode: standalone) { #app { padding-top: calc(env(safe-area-inset-top) + 36px); } }
 header { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; }
 header h1 { font-size: 1.7rem; }
 .rund { flex: none; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; }
