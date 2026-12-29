@@ -42,7 +42,8 @@ function klang(typ, von, bis, dauer, laut, ab = 0, filter = 0) {
   o.type = typ;
   o.frequency.setValueAtTime(von, t);
   o.frequency.exponentialRampToValueAtTime(bis, t + dauer);
-  g.gain.setValueAtTime(laut, t);
+  g.gain.setValueAtTime(0.001, t); // weich einblenden, sonst knackt es
+  g.gain.exponentialRampToValueAtTime(laut, t + 0.005);
   g.gain.exponentialRampToValueAtTime(0.001, t + dauer);
   let ziel = g;
   if (filter) { ziel = audio.createBiquadFilter(); ziel.type = 'bandpass'; ziel.frequency.value = filter; ziel.Q.value = 2; ziel.connect(g); }
@@ -51,7 +52,12 @@ function klang(typ, von, bis, dauer, laut, ab = 0, filter = 0) {
 }
 // Nach dem Wechsel in eine andere App bleibt der Ton auf iOS gern hängen: verwerfen, beim nächsten Tippen neu anlegen.
 document.addEventListener('visibilitychange', () => { if (document.hidden) { audio?.close(); audio = undefined; } });
-const klack = () => klang('square', 900, 300, 0.03, 0.08);
+let letztesKlack = 0;
+const klack = () => {
+  if (performance.now() - letztesKlack < 75) return; // schnelle Drehung: sonst wird aus dem Klackern ein Rattern
+  letztesKlack = performance.now();
+  klang('sine', 720, 430, 0.06, 0.16);
+};
 const honk = () => { for (const ab of [0, 0.24]) { klang('sawtooth', 400, 290, 0.2, 0.7, ab, 950); klang('sawtooth', 408, 296, 0.2, 0.4, ab, 1800); } };
 
 /* ---------- Gans ---------- */
